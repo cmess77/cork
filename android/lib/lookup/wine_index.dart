@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:cork_assets/cork_assets.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
 
@@ -13,12 +14,12 @@ import '../domain/ids.dart';
 import '../domain/scales.dart';
 import '../domain/wine.dart';
 
-/// First 12 hex digits of the SHA-256 of `assets/wine_index.db`.
+/// First 12 hex digits of the SHA-256 of `shared/assets/wine_index.db`.
 /// `test/lookup/wine_index_asset_test.dart` fails when the asset changes
 /// without this changing, so a rebuilt index always reinstalls on device.
 const wineIndexAssetVersion = '9cc1fb509ace';
 
-const wineIndexAssetKey = 'assets/wine_index.db';
+const wineIndexAssetKey = sharedWineIndexAssetKey;
 
 /// SQLite cannot open a file inside the APK, so the bundled index is copied to
 /// [indexDir] once per asset version. Temp file then rename, so a crash mid-copy

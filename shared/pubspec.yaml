@@ -1,0 +1,29 @@
+name: cork_assets
+description: Shared assets for Cork (wine index database and fonts).
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  assets:
+    - assets/wine_index.db
+
+  # Variable fonts: the theme sets the wght axis through FontVariation.
+  fonts:
+    - family: Sofia Sans
+      fonts:
+        - asset: assets/fonts/SofiaSans-Variable.ttf
+        - asset: assets/fonts/SofiaSans-Italic-Variable.ttf
+          style: italic
+    - family: Sofia Sans Condensed
+      fonts:
+        - asset: assets/fonts/SofiaSansCondensed-Variable.ttf
+    - family: Sofia Sans Extra Condensed
+      fonts:
+        - asset: assets/fonts/SofiaSansExtraCondensed-Variable.ttf

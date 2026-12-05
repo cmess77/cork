@@ -55,6 +55,7 @@ abstract final class CorkFonts {
     Color? color,
   ) => TextStyle(
     fontFamily: family,
+    package: 'cork_assets',
     fontSize: size,
     height: lineHeight / size,
     fontWeight: weight,

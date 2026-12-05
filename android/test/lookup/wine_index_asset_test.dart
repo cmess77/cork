@@ -6,11 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('wineIndexAssetVersion names the committed index asset', () {
-    final digest = sha256.convert(File(wineIndexAssetKey).readAsBytesSync());
+    expect(wineIndexAssetKey, 'packages/cork_assets/assets/wine_index.db');
+    final digest = sha256.convert(
+      File('../shared/assets/wine_index.db').readAsBytesSync(),
+    );
     expect(
       wineIndexAssetVersion,
       digest.toString().substring(0, 12),
-      reason: 'assets/wine_index.db changed: update wineIndexAssetVersion',
+      reason: 'shared/assets/wine_index.db changed: update wineIndexAssetVersion',
     );
   });
 }

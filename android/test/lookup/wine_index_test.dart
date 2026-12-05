@@ -139,7 +139,7 @@ void main() {
   });
 
   test('"chateau marg" puts Château Margaux first in the bundled index', () {
-    final index = WineIndex.open(wineIndexAssetKey);
+    final index = WineIndex.open('../shared/assets/wine_index.db');
     addTearDown(index.close);
     final top = index.search(FtsQuery.parse('chateau marg')!, 20).first;
     expect(top.winery, 'Château Margaux');

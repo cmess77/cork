@@ -47,7 +47,7 @@ def place(canvas,frac,bg=None):
 # master logo on slate
 place(1024,0.62,bg=True).convert('RGB').save(f'{OUT}/logo.png')
 place(1024,0.62).save(f'{OUT}/logo-transparent.png')
-R='android/app/src/main/res'
+R='android/android/app/src/main/res'
 dens={'mdpi':1,'hdpi':1.5,'xhdpi':2,'xxhdpi':3,'xxxhdpi':4}
 def rounded(img,r):
   m=Image.new('L',img.size,0);ImageDraw.Draw(m).rounded_rectangle([0,0,img.width-1,img.height-1],r,fill=255)

@@ -6,7 +6,7 @@
 //   dart tool/release.dart cut [--version X.Y.Z] [--if-needed]
 //   dart tool/release.dart notes X.Y.Z [--json]
 //
-// `cut` writes CHANGELOG.md, the pubspec version, and lib/app/version.dart,
+// `cut` writes CHANGELOG.md, android/pubspec.yaml, and android/lib/app/version.dart,
 // commits "chore(release): vX.Y.Z", and tags it. Pushing the tag runs the
 // release workflows on Forgejo and, through the push mirror, GitHub.
 import 'dart:convert';
@@ -15,8 +15,8 @@ import 'dart:io';
 import 'src/conventional.dart';
 
 const _changelog = 'CHANGELOG.md';
-const _pubspec = 'pubspec.yaml';
-const _appVersion = 'lib/app/version.dart';
+const _pubspec = 'android/pubspec.yaml';
+const _appVersion = 'android/lib/app/version.dart';
 
 void main(List<String> args) {
   if (args.isEmpty) _usage();

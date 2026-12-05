@@ -1,6 +1,13 @@
 # Cork
 
-Personal wine tasting journal for Android.
+Personal wine tasting journal.
+
+## Repository layout
+
+- `android/`: Flutter app for Android
+- `ios/`: Native Swift app for iOS
+- `shared/`: Cross-platform assets (`wine_index.db` and Sofia Sans fonts)
+- `design/`, `docs/`, `tool/`: Design references, documentation, and release/CI scripts
 
 ## Commits
 

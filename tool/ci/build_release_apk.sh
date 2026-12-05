@@ -21,9 +21,9 @@ build_number="$(git rev-list --count HEAD)"
 
 # Tags come from `dart tool/release.dart cut`, which sets the pubspec version
 # and the changelog in the tagged commit. A hand-made tag fails here.
-pubspec_version="$(sed -nE 's/^version: ([^+]*).*/\1/p' pubspec.yaml)"
+pubspec_version="$(sed -nE 's/^version: ([^+]*).*/\1/p' android/pubspec.yaml)"
 if [ "$pubspec_version" != "$version" ]; then
-  echo "tag $tag but pubspec.yaml says $pubspec_version; cut releases with dart tool/release.dart cut" >&2
+  echo "tag $tag but android/pubspec.yaml says $pubspec_version; cut releases with dart tool/release.dart cut" >&2
   exit 1
 fi
 
@@ -50,16 +50,20 @@ if ! keytool -list -keystore "$keystore" -storepass:env CORK_KEYSTORE_PASSWORD \
   exit 1
 fi
 
-flutter config --no-analytics
-flutter pub get
-# Current Android phones are 64-bit ARM, so the release carries only that
-# native code: a universal APK would be three times the size. Fail if any
-# other ABI slips in.
-flutter build apk --release \
-  --target-platform android-arm64 \
-  --build-name="$version" \
-  --build-number="$build_number"
-abis="$(jar tf build/app/outputs/flutter-apk/app-release.apk \
+(
+  cd android
+  flutter config --no-analytics
+  flutter pub get
+  # Current Android phones are 64-bit ARM, so the release carries only that
+  # native code: a universal APK would be three times the size. Fail if any
+  # other ABI slips in.
+  flutter build apk --release \
+    --target-platform android-arm64 \
+    --build-name="$version" \
+    --build-number="$build_number"
+)
+apk_path="android/build/app/outputs/flutter-apk/app-release.apk"
+abis="$(jar tf "$apk_path" \
   | sed -n 's#^lib/\([^/]*\)/.*#\1#p' | sort -u | tr '\n' ' ')"
 if [ "$abis" != "arm64-v8a " ]; then
   echo "APK has native code for: ${abis:-none}; expected only arm64-v8a" >&2
@@ -67,6 +71,6 @@ if [ "$abis" != "arm64-v8a " ]; then
 fi
 
 mkdir -p dist
-cp build/app/outputs/flutter-apk/app-release.apk "dist/cork-$version.apk"
+cp "$apk_path" "dist/cork-$version.apk"
 dart tool/release.dart notes "$version" > dist/notes.md
 echo "Built dist/cork-$version.apk (versionCode $build_number)"

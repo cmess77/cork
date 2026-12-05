@@ -43,6 +43,7 @@ jobs:
         run: bash tool/ci/setup_toolchain.sh
 
       - name: Install dependencies
+        working-directory: android
         run: |
           flutter config --no-analytics
           flutter --version
@@ -52,9 +53,11 @@ jobs:
         run: dart tool/release.dart lint
 
       - name: Analyze
+        working-directory: android
         run: flutter analyze
 
       - name: Test
+        working-directory: android
         run: flutter test
 
       - name: Release

@@ -2,7 +2,7 @@
 //
 //   dart run tool/build_wine_index.dart <XWines_Full_100K_wines.csv> [out.db]
 //
-// `out.db` defaults to assets/wine_index.db. The output file is replaced.
+// `out.db` defaults to ../shared/assets/wine_index.db. The output file is replaced.
 
 import 'dart:convert';
 import 'dart:io';
@@ -10,7 +10,7 @@ import 'dart:io';
 import 'package:csv/csv.dart';
 import 'package:sqlite3/sqlite3.dart';
 
-const defaultOutput = 'assets/wine_index.db';
+const defaultOutput = '../shared/assets/wine_index.db';
 
 const _requiredColumns = [
   'WineID',

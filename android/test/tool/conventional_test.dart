@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../tool/src/conventional.dart';
+import '../../../tool/src/conventional.dart';
 
 Commit parsed(String message) => switch (parseCommit(message)) {
   Parsed(:final commit) => commit,
